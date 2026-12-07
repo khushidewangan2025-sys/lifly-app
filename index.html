@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf5ff">
+<title>LIFLY - Everyday Life Assistant</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#f4f8fc;
+  color:#263b50;
+  padding-bottom:85px;
+}
+header{
+  padding:25px 20px 20px;
+  background:linear-gradient(135deg,#d9edff,#eff5ff,#eeeaff);
+  border-radius:0 0 28px 28px;
+}
+.brand{font-size:27px;font-weight:800;letter-spacing:2px;color:#428ac5}
+.tagline{font-size:12px;color:#71869b;margin-top:5px}
+.greeting{margin-top:28px;font-size:23px;font-weight:700}
+.sub{font-size:13px;color:#71869b;margin-top:7px}
+main{padding:20px}
+.section-title{font-size:18px;font-weight:700;margin-bottom:14px}
+.card{
+  background:white;border-radius:18px;padding:17px;
+  box-shadow:0 5px 20px #b9cce51a;
+  margin-bottom:13px;
+}
+.tools{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.tool{cursor:pointer;min-height:120px}
+.emoji{font-size:28px;margin-bottom:12px}
+.tool h3{font-size:15px;margin-bottom:5px}
+.tool p{font-size:11px;color:#8495a5;line-height:1.5}
+.primary{
+  background:#579bd4;color:white;border:0;
+  padding:12px 17px;border-radius:12px;
+  font-weight:600;cursor:pointer;
+}
+input,textarea{
+  width:100%;padding:13px;border:1px solid #dce8f3;
+  border-radius:11px;font-size:14px;margin:8px 0;
+  background:#f9fcff;color:#263b50;
+}
+textarea{min-height:90px;resize:vertical}
+.task{
+  display:flex;align-items:center;gap:9px;
+  padding:12px 0;border-bottom:1px solid #edf1f6;
+  font-size:14px;
+}
+.task input{width:17px;margin:0}
+.bottom{
+  position:fixed;bottom:0;left:0;width:100%;
+  display:flex;justify-content:space-around;
+  background:white;padding:13px 5px;
+  box-shadow:0 -4px 20px #9bb3ca20;
+}
+.bottom button{
+  background:none;border:0;color:#8495a5;
+  font-size:11px;cursor:pointer;
+}
+.bottom span{display:block;font-size:20px;margin-bottom:4px}
+.page{display:none}
+.page.active{display:block}
+.muted{font-size:12px;color:#8798a8}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">LIFLY ✦</div>
+  <div class="tagline">MAKE EVERYDAY LIFE EASIER</div>
+  <div class="greeting">Hello, Welcome! 👋</div>
+  <div class="sub">One app. Many everyday solutions.</div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="card" style="background:#e6f3ff">
+    <h3>Your day, your way 💙</h3>
+    <p class="muted" style="margin-top:8px">
+      Organize your life, save your ideas and manage your day.
+    </p>
+  </div>
+
+  <h2 class="section-title">Explore Your Tools</h2>
+
+  <div class="tools">
+    <div class="card tool" onclick="showPage('planner')">
+      <div class="emoji">📅</div>
+      <h3>Daily Planner</h3>
+      <p>Organize your everyday tasks.</p>
+    </div>
+
+    <div class="card tool" onclick="showPage('notes')">
+      <div class="emoji">📝</div>
+      <h3>Smart Notes</h3>
+      <p>Save your thoughts and ideas.</p>
+    </div>
+
+    <div class="card tool" onclick="showPage('money')">
+      <div class="emoji">💰</div>
+      <h3>Money Manager</h3>
+      <p>Keep track of expenses.</p>
+    </div>
+
+    <div class="card tool" onclick="showPage('language')">
+      <div class="emoji">🌍</div>
+      <h3>Language Helper</h3>
+      <p>Explore useful English phrases.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:8px">
+    <h3>✨ A little reminder</h3>
+    <p class="muted" style="margin-top:8px">
+      Small steps every day make a big difference.
+    </p>
+  </div>
+</section>
+
+<section id="planner" class="page">
+  <h2 class="section-title">📅 Daily Planner</h2>
+  <div class="card">
+    <p class="muted">What do you want to do today?</p>
+    <input id="taskInput" placeholder="Enter your task...">
+    <button class="primary" onclick="addTask()">+ Add Task</button>
+    <div id="taskList" style="margin-top:15px"></div>
+  </div>
+</section>
+
+<section id="notes" class="page">
+  <h2 class="section-title">📝 Smart Notes</h2>
+  <div class="card">
+    <input id="noteTitle" placeholder="Note title">
+    <textarea id="noteText" placeholder="Write your thoughts here..."></textarea>
+    <button class="primary" onclick="addNote()">Save Note</button>
+  </div>
+  <div id="notesList"></div>
+</section>
+
+<section id="money" class="page">
+  <h2 class="section-title">💰 Money Manager</h2>
+  <div class="card">
+    <p class="muted">Total expenses recorded</p>
+    <h1 id="totalMoney" style="margin:12px 0">₹0</h1>
+    <input id="expenseName" placeholder="Expense name">
+    <input id="expenseAmount" type="number" min="0" placeholder="Amount in ₹">
+    <button class="primary" onclick="addExpense()">Add Expense</button>
+  </div>
+  <div class="card">
+    <h3>Expense History</h3>
+    <div id="expenseList" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section id="language" class="page">
+  <h2 class="section-title">🌍 Language Helper</h2>
+  <div class="card">
+    <h3>Useful English phrases</h3>
+    <p style="margin-top:15px">Hello = नमस्ते</p>
+    <p style="margin-top:12px">Thank you = धन्यवाद</p>
+    <p style="margin-top:12px">How are you? = आप कैसे हैं?</p>
+    <p style="margin-top:12px">Good morning = सुप्रभात</p>
+    <p style="margin-top:12px">I understand = मैं समझती/समझता हूँ</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom">
+  <button onclick="showPage('home')"><span>🏠</span>Home</button>
+  <button onclick="showPage('planner')"><span>📅</span>Planner</button>
+  <button onclick="showPage('notes')"><span>📝</span>Notes</button>
+  <button onclick="showPage('money')"><span>💰</span>Money</button>
+</nav>
+
+<script>
+function getData(key){
+  try{return JSON.parse(localStorage.getItem(key)||"[]")}
+  catch(e){return []}
+}
+function saveData(key,data){
+  localStorage.setItem(key,JSON.stringify(data));
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function renderTasks(){
+  let tasks=getData('liflyTasks');
+  document.getElementById('taskList').innerHTML=tasks.map((t,i)=>
+    `<div class="task">
+      <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})">
+      <span style="${t.done?'text-decoration:line-through;color:#9aa':''}">${escapeHTML(t.text)}</span>
+      <button onclick="deleteTask(${i})" style="margin-left:auto;border:0;background:none">✕</button>
+    </div>`
+  ).join('');
+}
+function addTask(){
+  let input=document.getElementById('taskInput');
+  if(!input.value.trim())return alert('Please enter a task');
+  let tasks=getData('liflyTasks');
+  tasks.push({text:input.value.trim(),done:false});
+  saveData('liflyTasks',tasks);
+  input.value='';
+  renderTasks();
+}
+function toggleTask(i){
+  let tasks=getData('liflyTasks');
+  tasks[i].done=!tasks[i].done;
+  saveData('liflyTasks',tasks);
+  renderTasks();
+}
+function deleteTask(i){
+  let tasks=getData('liflyTasks');
+  tasks.splice(i,1);
+  saveData('liflyTasks',tasks);
+  renderTasks();
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function renderNotes(){
+  let notes=getData('liflyNotes');
+  document.getElementById('notesList').innerHTML=notes.map((n,i)=>
+    `<div class="card">
+      <h3>${escapeHTML(n.title)}</h3>
+      <p class="muted" style="margin-top:9px;white-space:pre-wrap">${escapeHTML(n.text)}</p>
+      <button onclick="deleteNote(${i})" style="margin-top:12px">Delete</button>
+    </div>`
+  ).join('');
+}
+function addNote(){
+  let title=document.getElementById('noteTitle');
+  let text=document.getElementById('noteText');
+  if(!title.value.trim()||!text.value.trim())return alert('Fill both fields');
+  let notes=getData('liflyNotes');
+  notes.unshift({title:title.value.trim(),text:text.value.trim()});
+  saveData('liflyNotes',notes);
+  title.value='';
+  text.value='';
+  renderNotes();
+}
+function deleteNote(i){
+  let notes=getData('liflyNotes');
+  notes.splice(i,1);
+  saveData('liflyNotes',notes);
+  renderNotes();
+}
+
+function renderExpenses(){
+  let expenses=getData('liflyExpenses');
+  let total=expenses.reduce((sum,e)=>sum+e.amount,0);
+  document.getElementById('totalMoney').textContent=
+    '₹'+total.toLocaleString('en-IN');
+  document.getElementById('expenseList').innerHTML=expenses.map((e,i)=>
+    `<div class="task">
+      <span>${escapeHTML(e.name)}</span>
+      <strong style="margin-left:auto">₹${e.amount}</strong>
+      <button onclick="deleteExpense(${i})" style="border:0;background:none">✕</button>
+    </div>`
+  ).join('')||'<p class="muted">No expenses yet.</p>';
+}
+function addExpense(){
+  let name=document.getElementById('expenseName');
+  let amount=document.getElementById('expenseAmount');
+  let value=Number(amount.value);
+  if(!name.value.trim()||!Number.isFinite(value)||value<=0)
+    return alert('Enter a valid name and amount');
+  let expenses=getData('liflyExpenses');
+  expenses.unshift({name:name.value.trim(),amount:value});
+  saveData('liflyExpenses',expenses);
+  name.value='';
+  amount.value='';
+  renderExpenses();
+}
+function deleteExpense(i){
+  let expenses=getData('liflyExpenses');
+  expenses.splice(i,1);
+  saveData('liflyExpenses',expenses);
+  renderExpenses();
+}
+
+renderTasks();
+renderNotes();
+renderExpenses();
+</script>
+
+</body>
+</html>
+
